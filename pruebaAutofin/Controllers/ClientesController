@@ -1,0 +1,87 @@
+namespace pruebaAutofin.Controllers
+{
+    using System.Data.Entity;
+    using System.Net;
+    using System.Threading.Tasks;
+    using System.Web.Mvc;
+    using FacturacionWeb.Models;
+
+    public class ClientesController : Controller
+    {
+        private readonly FacturacionContext db = new FacturacionContext();
+
+        // GET: /Clientes
+        // Muestra la lista de todos los clientes.
+        public async Task<ActionResult> Index()
+        {
+            return View(await db.Clientes.ToListAsync());
+        }
+
+        // GET: /Clientes/Create
+        // Muestra el formulario para crear un nuevo cliente.
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: /Clientes/Create
+        // Procesa los datos del formulario para crear un nuevo cliente.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Create([Bind(Include = "IdCliente,Nombre,Domicilio,Email")] Cliente cliente)
+        {
+            if (ModelState.IsValid)
+            {
+                db.Clientes.Add(cliente);
+                await db.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+
+            return View(cliente);
+        }
+
+        // GET: /Clientes/Edit/5
+        // Muestra el formulario para editar un cliente existente.
+        public async Task<ActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            Cliente cliente = await db.Clientes.FindAsync(id);
+            if (cliente == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(cliente);
+        }
+
+        // POST: /Clientes/Edit/5
+        // Procesa los datos del formulario para guardar los cambios de un cliente.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Edit([Bind(Include = "IdCliente,Nombre,Domicilio,Email")] Cliente cliente)
+        {
+            if (ModelState.IsValid)
+            {
+                db.Entry(cliente).State = EntityState.Modified;
+                await db.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+
+            return View(cliente);
+        }
+
+        // Liberar recursos de la base de datos.
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
+}

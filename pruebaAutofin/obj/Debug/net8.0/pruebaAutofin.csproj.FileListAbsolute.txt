@@ -1,0 +1,4 @@
+C:\Users\Ricardo\Documents\proyectos .net\pruebaAutofin\obj\Debug\net8.0\pruebaAutofin.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ricardo\Documents\proyectos .net\pruebaAutofin\obj\Debug\net8.0\pruebaAutofin.AssemblyInfoInputs.cache
+C:\Users\Ricardo\Documents\proyectos .net\pruebaAutofin\obj\Debug\net8.0\pruebaAutofin.AssemblyInfo.cs
+C:\Users\Ricardo\Documents\proyectos .net\pruebaAutofin\obj\Debug\net8.0\pruebaAutofin.csproj.CoreCompileInputs.cache

@@ -1,0 +1,91 @@
+namespace pruebaAutofin.Controllers
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Web.Mvc;
+    using pruebaAutofin.Models;
+    using pruebaAutofin.ViewModels;
+
+    public class FacturasController : Controller
+    {
+        private FacturacionContext db = new FacturacionContext();
+
+        // GET: Facturas
+        public ActionResult Index()
+        {
+            var facturas = db.Facturas.Include("Cliente").ToList();
+            return View(facturas);
+        }
+
+        // GET: Facturas/Create
+        public ActionResult Create()
+        {
+            var viewModel = new FacturaViewModel
+            {
+                Factura = new Factura { FechaHora = DateTime.Now },
+                Clientes = new SelectList(db.Clientes, "IdCliente", "Nombre"),
+                Productos = new SelectList(db.Productos, "IdProducto", "Nombre")
+            };
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(FacturaViewModel viewModel, int[] productoId, int[] cantidad)
+        {
+            if (ModelState.IsValid)
+            {
+                // Guardar el encabezado de la factura
+                var factura = viewModel.Factura;
+                factura.FechaHora = DateTime.Now;
+                db.Facturas.Add(factura);
+                db.SaveChanges(); // Guardamos para obtener el IdFactura
+
+                // Guardar el detalle
+                if (productoId != null && cantidad != null)
+                {
+                    for (int i = 0; i < productoId.Length; i++)
+                    {
+                        var detalle = new DetalleFactura
+                        {
+                            IdFactura = factura.IdFactura,
+                            IdProducto = productoId[i],
+                            Cantidad = cantidad[i]
+                        };
+                        db.DetalleFacturas.Add(detalle);
+                    }
+                    db.SaveChanges();
+                }
+                
+                return RedirectToAction("Index");
+            }
+
+            // Si el modelo no es válido, volvemos a cargar los dropdowns
+            viewModel.Clientes = new SelectList(db.Clientes, "IdCliente", "Nombre", viewModel.Factura.IdCliente);
+            viewModel.Productos = new SelectList(db.Productos, "IdProducto", "Nombre");
+            return View(viewModel);
+        }
+        
+        // GET: Facturas/Details/5
+        public ActionResult Details(int id)
+        {
+            var factura = db.Facturas.Include("Cliente").Include("DetalleFacturas.Producto").FirstOrDefault(f => f.IdFactura == id);
+            if (factura == null)
+            {
+                return HttpNotFound();
+            }
+            return View(factura);
+        }
+
+        // NOTA: La modificación del detalle de la factura puede ser compleja.
+        // Se puede implementar en una vista separada o con AJAX en la vista de detalles.
+        // Por simplicidad, aquí solo se muestra el registro.
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) db.Dispose();
+            base.Dispose(disposing);
+        }
+    }
+}

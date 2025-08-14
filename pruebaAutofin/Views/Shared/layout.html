@@ -1,0 +1,38 @@
+<!-- layout.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="index.html">Facturación</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a href="index.html" class="nav-link">Clientes</a></li>
+                <li class="nav-item"><a href="productos.html" class="nav-link">Productos</a></li>
+                <li class="nav-item"><a href="facturas-create.html" class="nav-link">Facturas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="container py-4" id="app">
+        <!-- Aquí se inyecta contenido -->
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-light text-center py-3 mt-4">
+        <p>&copy; <span id="year"></span> - Mi Aplicación de Facturación</p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

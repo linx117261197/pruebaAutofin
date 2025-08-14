@@ -1,0 +1,14 @@
+namespace pruebaAutofin.ViewModels
+{
+    using Models;
+    using System.Collections.Generic;
+
+    public class FacturaViewModel
+    {
+        public Factura Factura { get; set; }
+        public List<DetalleFactura> Detalles { get; set; }
+        // Para los DropDownLists en la vista
+        public IEnumerable<System.Web.Mvc.SelectListItem> Clientes { get; set; }
+        public IEnumerable<System.Web.Mvc.SelectListItem> Productos { get; set; }
+    }
+}
